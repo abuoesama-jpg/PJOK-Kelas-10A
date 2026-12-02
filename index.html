@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerak Statis — Media Pembelajaran Interaktif PJOK Kelas X SMA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            },
+            accent: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Animasi halus dan gaya cetak untuk LKPD & evaluasi */
+    @keyframes pulseRing {
+      0% { transform: scale(0.96); opacity: 0.85; }
+      50% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(0.96); opacity: 0.85; }
+    }
+    .timer-active-ring {
+      animation: pulseRing 1.6s infinite ease-in-out;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(5, 150, 105, 0.35);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .print-break {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- Banner Notifikasi / Toast Aman (pengganti alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none no-print" aria-live="polite"></div>
+
+  <!-- Header Utama -->
+  <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white shadow-lg border-b border-emerald-700/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-emerald-700/60 border border-emerald-500/40 px-3 py-1 rounded-full text-emerald-100">
+            <span>PJOK SMA • Kelas X</span>
+            <span>•</span>
+            <span>Pendalaman Gerak &amp; Kebugaran</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            GERAK STATIS: Kendali Postur, Kekuatan &amp; Kelenturan Tubuh
+          </h1>
+          <p class="text-emerald-100/90 text-sm sm:text-base max-w-3xl leading-relaxed">
+            Media pembelajaran interaktif untuk memahami konsep, membedakan jenis gerakan, mempraktikkan teknik yang aman &amp; inklusif, serta melatih ketahanan tubuh remaja SMA.
+          </p>
+        </div>
+
+        <!-- Ringkasan Keselamatan Cepat -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 lg:max-w-xs shrink-0">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+              <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wide text-amber-200">Prinsip Aman &amp; Inklusif</p>
+              <p class="text-xs text-emerald-50/90 mt-1 leading-relaxed">
+                Selalu lakukan pemanasan ringan, atur napas teratur, hormati batas tubuh, dan gunakan opsi modifikasi bila perlu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigasi Tab Utama -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print" aria-label="Navigasi Materi Gerak Statis">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div id="tab-list" role="tablist" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2.5 no-scrollbar">
+        <button role="tab" id="tab-pendahuluan" aria-selected="true" aria-controls="panel-pendahuluan" onclick="switchTab('pendahuluan')" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+          1. Identitas, CP, TP &amp; Peta Konsep
+        </button>
+        <button role="tab" id="tab-materi" aria-selected="false" aria-controls="panel-materi" onclick="switchTab('materi')" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+          2. Materi Pokok &amp; Perbedaan
+        </button>
+        <button role="tab" id="tab-praktik" aria-selected="false" aria-controls="panel-praktik" onclick="switchTab('praktik')" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+          3. Panduan Praktik &amp; Timer
+        </button>
+        <button role="tab" id="tab-lkpd" aria-selected="false" aria-controls="panel-lkpd" onclick="switchTab('lkpd')" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+          4. Aktivitas &amp; LKPD
+        </button>
+        <button role="tab" id="tab-evaluasi" aria-selected="false" aria-controls="panel-evaluasi" onclick="switchTab('evaluasi')" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+          5. Evaluasi (10 PG &amp; 5 Uraian)
+        </button>
+        <button role="tab" id="tab-rubrik" aria-selected="false" aria-controls="panel-rubrik" onclick="switchTab('rubrik')" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+          6. Rubrik, Refleksi &amp; Kesimpulan
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: IDENTITAS, CP, TP, PERTANYAAN PEMANTIK & PETA KONSEP           -->
+    <!-- ===================================================================== -->
+    <section id="panel-pendahuluan" role="tabpanel" aria-labelledby="tab-pendahuluan" class="space-y-8">
+      <!-- Identitas Pembelajaran -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Profil Modul</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Identitas Pembelajaran</h2>
+          </div>
+          <span class="text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">
+            Kurikulum Merdeka • Fase E
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Mata Pelajaran</p>
+            <p class="text-sm sm:text-base font-bold text-slate-900 mt-1">Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Jenjang &amp; Kelas</p>
+            <p class="text-sm sm:text-base font-bold text-slate-900 mt-1">SMA / MA — Kelas X</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Materi Pokok &amp; Alokasi</p>
+            <p class="text-sm sm:text-base font-bold text-slate-900 mt-1">Gerak Statis • Disesuaikan jadwal kelas</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Lingkungan &amp; Metode</p>
+            <p class="text-sm sm:text-base font-bold text-slate-900 mt-1">Lapangan / Ruang Olahraga • Praktik, Demonstrasi &amp; Kooperatif</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CP & TP Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Capaian Pembelajaran -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+              Capaian Pembelajaran (CP)
+            </span>
+            <h3 class="text-xl font-bold mt-4">Memahami Gerak Statis</h3>
+            <p class="text-emerald-50 text-sm sm:text-base mt-3 leading-relaxed">
+              Peserta didik memahami konsep gerak statis, mampu membedakannya dari gerak dinamis serta mengenali hubungan antara gerak statis, keseimbangan statis, dan peregangan statis, serta mempraktikkannya secara aman dan tepat sesuai kondisi tubuh.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/20 text-xs text-emerald-100">
+            Tahapan pembelajaran: <strong>Memahami</strong> → <strong>Mengaplikasikan</strong> → <strong>Merefleksikan</strong>.
+          </div>
+        </div>
+
+        <!-- Tujuan Pembelajaran -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Target Kompetensi</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Tujuan Pembelajaran (TP)</h3>
+          <p class="text-sm text-slate-600 mt-1">Setelah mengikuti pembelajaran ini, peserta didik diharapkan mampu:</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Menjelaskan pengertian gerak statis secara jelas dan ilmiah.</span>
+            </li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Mengidentifikasi karakteristik utama gerak statis serta membedakannya dari gerak dinamis.</span>
+            </li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Menyebutkan manfaat gerak statis bagi keseimbangan, kekuatan otot, dan kelenturan tubuh.</span>
+            </li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>Mempraktikkan berbagai bentuk gerak statis dengan teknik yang benar dan adaptif.</span>
+            </li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <span>Menjelaskan pentingnya pemanasan, batas kemampuan tubuh, dan keselamatan saat berolahraga.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pertanyaan Pemantik Interaktif -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Apersepsi &amp; Berpikir Kritis</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Pertanyaan Pemantik</h3>
+          </div>
+          <span class="text-xs text-slate-500">Klik kartu untuk melihat inspirasi jawaban guru</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="border border-slate-200 rounded-2xl p-4 bg-amber-50/40 hover:border-amber-300 transition">
+            <p class="font-bold text-slate-900 text-sm sm:text-base">
+              "Mengapa menahan posisi <span class="text-emerald-700">plank</span> atau <span class="text-emerald-700">wall sit</span> selama 20 detik terasa berat padahal tubuh terlihat diam di satu tempat?"
+            </p>
+            <button type="button" onclick="toggleHint('hint-1')" class="mt-3 text-xs font-semibold text-emerald-700 hover:text-emerald-800 underline cursor-pointer">
+              Lihat Panduan Diskusi
+            </button>
+            <p id="hint-1" class="hidden mt-2.5 text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-xl border border-amber-200/80">
+              <strong>Fokus jawaban:</strong> Otot bekerja secara isometrik (menahan beban tanpa memendek/memanjang secara terlihat) sehingga tetap memakai energi dan menuntut stabilitas postur.
+            </p>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-4 bg-blue-50/40 hover:border-blue-300 transition">
+            <p class="font-bold text-slate-900 text-sm sm:text-base">
+              "Apa bedanya berdiri satu kaki sambil mempertahankan posisi dengan berlari melewati rintangan?"
+            </p>
+            <button type="button" onclick="toggleHint('hint-2')" class="mt-3 text-xs font-semibold text-blue-700 hover:text-blue-800 underline cursor-pointer">
+              Lihat Panduan Diskusi
+            </button>
+            <p id="hint-2" class="hidden mt-2.5 text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-xl border border-blue-200/80">
+              <strong>Fokus jawaban:</strong> Berdiri satu kaki mempertahankan pusat massa di atas tumpuan tetap (statis), sedangkan berlari melibatkan perpindahan posisi tubuh secara berulang dan berkelanjutan (dinamis).
+            </p>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-4 bg-emerald-50/40 hover:border-emerald-300 transition">
+            <p class="font-bold text-slate-900 text-sm sm:text-base">
+              "Jika temanmu memiliki kelenturan otot paha belakang yang masih kaku, bagaimana cara menyesuaikan latihan agar tetap aman?"
+            </p>
+            <button type="button" onclick="toggleHint('hint-3')" class="mt-3 text-xs font-semibold text-emerald-700 hover:text-emerald-800 underline cursor-pointer">
+              Lihat Panduan Diskusi
+            </button>
+            <p id="hint-3" class="hidden mt-2.5 text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-xl border border-emerald-200/80">
+              <strong>Fokus jawaban:</strong> Kurangi sudut regangan hingga terasa tarikan ringan yang nyaman (bukan nyeri tajam), tekuk sedikit lutut bila perlu, dan singkat durasi tahan awal.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peta Konsep Visual Interaktif (SVG + Penjelasan Node) -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Struktur Gagasan</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Peta Konsep Gerak Statis</h3>
+          </div>
+          <span class="text-xs text-slate-500">Klik salah satu cabang pada diagram untuk membaca ringkasannya</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-3 sm:p-4 overflow-x-auto">
+            <svg viewBox="0 0 680 390" class="w-full h-auto min-w-[520px]" role="img" aria-label="Diagram Peta Konsep Gerak Statis">
+              <!-- Garis penghubung -->
+              <g stroke="#94a3b8" stroke-width="2.5" fill="none">
+                <path d="M 165 195 C 225 195, 225 65, 290 65" />
+                <path d="M 165 195 C 225 195, 225 150, 290 150" />
+                <path d="M 165 195 C 225 195, 225 240, 290 240" />
+                <path d="M 165 195 C 225 195, 225 325, 290 325" />
+                <!-- Cabang lanjutan -->
+                <path d="M 460 150 L 495 115" />
+                <path d="M 460 150 L 495 150" />
+                <path d="M 460 150 L 495 185" />
+              </g>
+
+              <!-- Node Pusat -->
+              <g class="cursor-pointer" onclick="selectConceptNode('pusat')">
+                <rect x="25" y="150" width="140" height="90" rx="16" fill="#059669" />
+                <text x="95" y="188" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">GERAK</text>
+                <text x="95" y="210" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">STATIS</text>
+                <text x="95" y="228" text-anchor="middle" fill="#d1fae5" font-size="10">Posisi Tubuh Terkendali</text>
+              </g>
+
+              <!-- Node 1: Pengertian & Perbedaan -->
+              <g class="cursor-pointer" onclick="selectConceptNode('perbedaan')">
+                <rect x="290" y="38" width="170" height="54" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+                <text x="375" y="61" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">Pengertian &amp; Perbedaan</text>
+                <text x="375" y="78" text-anchor="middle" fill="#1d4ed8" font-size="10.5">Statis vs Gerak Dinamis</text>
+              </g>
+
+              <!-- Node 2: Bentuk & Fokus Latihan -->
+              <g class="cursor-pointer" onclick="selectConceptNode('bentuk')">
+                <rect x="290" y="123" width="170" height="54" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+                <text x="375" y="146" text-anchor="middle" fill="#064e3b" font-size="12.5" font-weight="700">Bentuk &amp; Fokus Latihan</text>
+                <text x="375" y="163" text-anchor="middle" fill="#047857" font-size="10.5">Keseimbangan, Otot, Lentur</text>
+              </g>
+
+              <!-- Sub-cabang Node 2 -->
+              <g class="cursor-pointer" onclick="selectConceptNode('keseimbangan')">
+                <rect x="495" y="96" width="165" height="32" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" />
+                <text x="577" y="116" text-anchor="middle" fill="#166534" font-size="11" font-weight="600">Keseimbangan Statis</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectConceptNode('kekuatan')">
+                <rect x="495" y="134" width="165" height="32" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" />
+                <text x="577" y="154" text-anchor="middle" fill="#166534" font-size="11" font-weight="600">Kekuatan / Tahan Otot</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectConceptNode('peregangan')">
+                <rect x="495" y="172" width="165" height="32" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" />
+                <text x="577" y="192" text-anchor="middle" fill="#166534" font-size="11" font-weight="600">Peregangan Statis</text>
+              </g>
+
+              <!-- Node 3: Teknik & Praktik -->
+              <g class="cursor-pointer" onclick="selectConceptNode('praktik')">
+                <rect x="290" y="213" width="170" height="54" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="2" />
+                <text x="375" y="236" text-anchor="middle" fill="#713f12" font-size="12.5" font-weight="700">Praktik Terstruktur</text>
+                <text x="375" y="253" text-anchor="middle" fill="#a16207" font-size="10.5">Plank, Wall Sit, Squat Hold</text>
+              </g>
+
+              <!-- Node 4: Keselamatan & Inklusi -->
+              <g class="cursor-pointer" onclick="selectConceptNode('keselamatan')">
+                <rect x="290" y="298" width="170" height="54" rx="12" fill="#fff1f2" stroke="#f43f5e" stroke-width="2" />
+                <text x="375" y="321" text-anchor="middle" fill="#881337" font-size="12.5" font-weight="700">Keselamatan &amp; Inklusi</text>
+                <text x="375" y="338" text-anchor="middle" fill="#be123c" font-size="10.5">Pemanasan &amp; Modifikasi</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-5 bg-emerald-50/60 border border-emerald-200/80 rounded-2xl p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Detail Cabang Peta Konsep</span>
+            <h4 id="concept-detail-title" class="text-lg font-bold text-slate-900 mt-1">Gerak Statis</h4>
+            <p id="concept-detail-desc" class="text-sm text-slate-700 mt-2 leading-relaxed">
+              Aktivitas mempertahankan posisi atau sikap tubuh tertentu dalam jangka waktu singkat tanpa perpindahan tempat secara menyeluruh, dengan mengandalkan kontrol otot dan keseimbangan.
+            </p>
+            <div class="mt-4 pt-3 border-t border-emerald-200/70 flex flex-wrap gap-1.5">
+              <button type="button" onclick="selectConceptNode('perbedaan')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer">Perbedaan</button>
+              <button type="button" onclick="selectConceptNode('keseimbangan')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer">Keseimbangan</button>
+              <button type="button" onclick="selectConceptNode('kekuatan')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer">Kekuatan</button>
+              <button type="button" onclick="selectConceptNode('peregangan')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer">Peregangan</button>
+              <button type="button" onclick="selectConceptNode('keselamatan')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer">Keselamatan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: MATERI POKOK & PERBEDAAN KONSEP                                -->
+    <!-- ===================================================================== -->
+    <section id="panel-materi" role="tabpanel" aria-labelledby="tab-materi" class="hidden space-y-8">
+      <!-- Pengertian & Karakteristik -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Konsep Dasar</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Pengertian &amp; Karakteristik Gerak Statis</h2>
+        <p class="text-sm sm:text-base text-slate-700 mt-3 leading-relaxed">
+          Dalam PJOK, <strong>gerak statis</strong> adalah aktivitas mempertahankan posisi atau sikap tubuh pada suatu titik tumpu tertentu selama beberapa saat tanpa berpindah tempat secara menyeluruh. Meskipun posisi luar tampak diam atau ditahan, sistem saraf, sendi, dan otot tetap bekerja aktif menjaga kestabilan dan postur tubuh.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
+            <h3 class="font-bold text-emerald-950 text-sm">1. Posisi Ditahan</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">Tubuh berada pada sikap tertentu (berdiri, jongkok, telungkup bertumpu, atau duduk bersandar) dalam durasi terukur.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200/70">
+            <h3 class="font-bold text-blue-950 text-sm">2. Tanpa Berpindah Tempat</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">Titik tumpu utama relatif tetap pada lantai, matras, atau dinding selama posisi dipertahankan.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/70">
+            <h3 class="font-bold text-amber-950 text-sm">3. Kontrol Postur &amp; Napas</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">Menuntut alignment tulang belakang, posisi sendi yang aman, serta pengaturan napas yang tenang.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-purple-50/70 border border-purple-200/70">
+            <h3 class="font-bold text-purple-950 text-sm">4. Adaptif &amp; Bertahap</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">Durasi (misalnya 10–30 detik) dan sudut gerakan dapat disesuaikan dengan kebugaran tiap siswa.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Perbandingan Gerak Statis vs Gerak Dinamis -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Analisis Perbandingan</span>
+        <h3 class="text-xl font-bold text-slate-900 mt-0.5">Gerak Statis vs Gerak Dinamis</h3>
+        <p class="text-sm text-slate-600 mt-1">Memahami perbedaan keduanya membantu siswa memilih latihan yang sesuai dengan tujuan kebugaran.</p>
+
+        <div class="overflow-x-auto mt-5">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                <th class="py-3 px-4 font-bold rounded-tl-xl">Aspek Pembeda</th>
+                <th class="py-3 px-4 font-bold text-emerald-800">Gerak Statis</th>
+                <th class="py-3 px-4 font-bold text-blue-800 rounded-tr-xl">Gerak Dinamis</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-800">Posisi Tubuh</td>
+                <td class="py-3 px-4 text-slate-700">Mempertahankan satu sikap tubuh pada posisi yang relatif tetap.</td>
+                <td class="py-3 px-4 text-slate-700">Melibatkan perubahan posisi dan perpindahan segmen tubuh secara berulang/kontinu.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-800">Contoh Aktivitas</td>
+                <td class="py-3 px-4 text-slate-700">Plank, wall sit, squat hold, berdiri satu kaki, peregangan ditahan.</td>
+                <td class="py-3 px-4 text-slate-700">Berlari, melompat, push-up berulang, menggiring bola, ayunan dinamis.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-800">Fokus Utama</td>
+                <td class="py-3 px-4 text-slate-700">Stabilitas postur, ketahanan menahan beban, keseimbangan, dan kelenturan terukur.</td>
+                <td class="py-3 px-4 text-slate-700">Kecepatan, kelincahan, koordinasi gerak berpindah, dan daya tahan kardiovaskular/dinamis.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-800">Peran dalam Olahraga</td>
+                <td class="py-3 px-4 text-slate-700">Memperkuat inti tubuh (<em>core</em>), menenangkan otot setelah gerak, melatih fokus posisi.</td>
+                <td class="py-3 px-4 text-slate-700">Menggerakkan tubuh dalam permainan, berpindah ruang, dan menghasilkan momentum.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pembedaan Penting: Gerak Statis, Keseimbangan Statis, Peregangan Statis -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Hindari Miskonsepsi Konsep</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Gerak Statis, Keseimbangan Statis, dan Peregangan Statis</h3>
+          </div>
+          <span class="text-xs bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1 rounded-full font-semibold">
+            Ketentuan Konsep PJOK
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Payung Konsep</span>
+            <h4 class="text-lg font-bold text-slate-900 mt-1">Gerak Statis</h4>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+              Istilah umum untuk aktivitas menahan posisi tubuh tanpa perpindahan tempat menyeluruh. Cakupannya luas, meliputi menahan sikap bertumpu/kekuatan, menjaga posisi seimbang, maupun menahan regangan otot.
+            </p>
+            <p class="text-xs text-emerald-900 font-medium mt-3 bg-white/80 p-2.5 rounded-xl">
+              <strong>Contoh:</strong> Squat hold, plank, berdiri satu kaki, atau menahan posisi regangan bahu.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border-2 border-blue-200 bg-blue-50/40 p-5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Fokus Stabilitas &amp; Pusat Massa</span>
+            <h4 class="text-lg font-bold text-slate-900 mt-1">Keseimbangan Statis</h4>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+              Kemampuan mempertahankan pusat gravitasi tubuh di atas bidang tumpu yang relatif kecil atau menantang dalam keadaan diam tanpa terjatuh atau kehilangan kontrol.
+            </p>
+            <p class="text-xs text-blue-900 font-medium mt-3 bg-white/80 p-2.5 rounded-xl">
+              <strong>Contoh:</strong> Berdiri dengan satu kaki, sikap pesawat/tumpuan satu kaki terkendali.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border-2 border-amber-200 bg-amber-50/40 p-5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Fokus Kelenturan Otot</span>
+            <h4 class="text-lg font-bold text-slate-900 mt-1">Peregangan Statis</h4>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+              Mengulur otot hingga batas rentang gerak yang nyaman lalu menahannya pada posisi tersebut (umumnya 15–30 detik) tanpa sentakan atau pantulan agar otot lebih rileks dan lentur.
+            </p>
+            <p class="text-xs text-amber-900 font-medium mt-3 bg-white/80 p-2.5 rounded-xl">
+              <strong>Contoh:</strong> Menarik lengan menyilang di depan dada, peregangan hamstring/paha atau punggung secara ditahan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manfaat & Keselamatan -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+          <h3 class="text-lg font-bold text-slate-900">Manfaat Gerak Statis bagi Tubuh Remaja</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-700">
+            <li class="flex gap-3">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><strong>Meningkatkan Keseimbangan:</strong> Melatih koordinasi saraf dan otot penyangga agar tubuh lebih stabil.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><strong>Melatih Kekuatan &amp; Ketahanan Otot:</strong> Membantu otot inti (<em>core</em>), tungkai, dan lengan menahan beban secara terkendali.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><strong>Meningkatkan Kelenturan &amp; Postur:</strong> Membantu menjaga keluwesan otot dan memperbaiki kebiasaan duduk membungkuk saat belajar atau bermain gawai.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><strong>Mendukung Aktivitas Olahraga &amp; Harian:</strong> Berguna saat menjaga pendaratan, posisi bertahan, mengambil barang, atau duduk lama.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-amber-50/70 rounded-2xl border border-amber-200 shadow-sm p-6">
+          <h3 class="text-lg font-bold text-amber-950">Keselamatan, Pemanasan &amp; Pencegahan Cedera</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-800">
+            <li class="flex gap-3">
+              <span class="text-amber-700 font-bold">!</span>
+              <span><strong>Lakukan Pemanasan Terlebih Dahulu:</strong> Awali sesi dengan gerakan ringan dan peningkatan suhu tubuh bertahap sebelum menahan posisi yang lebih menantang.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-amber-700 font-bold">!</span>
+              <span><strong>Kenali Batas Tubuh &amp; Hindari Nyeri Tajam:</strong> Rasa otot bekerja atau tarikan ringan itu wajar; nyeri tajam, ngilu sendi, atau pusing adalah tanda untuk berhenti dan beristirahat.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-amber-700 font-bold">!</span>
+              <span><strong>Jangan Menahan Napas:</strong> Bernapaslah secara teratur agar tekanan darah tetap stabil dan otot mendapat suplai oksigen.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-amber-700 font-bold">!</span>
+              <span><strong>Pastikan Area Aman &amp; Inklusif:</strong> Gunakan matras, permukaan rata/anti-selip, dan pilih variasi gerakan yang sesuai kondisi fisik masing-masing siswa.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: PANDUAN PRAKTIK & TIMER LATIHAN INTERAKTIF                   -->
+    <!-- ===================================================================== -->
+    <section id="panel-praktik" role="tabpanel" aria-labelledby="tab-praktik" class="hidden space-y-8">
+      <!-- Kotak Timer Latihan Interaktif -->
+      <div class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-lg border border-emerald-800/50">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full">
+              Timer Praktik Gerak Statis
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold">Latihan Terukur &amp; Aman (15–30 Detik)</h2>
+            <p class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed">
+              Pilih gerakan dari kartu di bawah atau langsung atur durasi timer. Saat waktu habis, akan muncul notifikasi visual dan bunyi lembut (dapat dimatikan) sebagai tanda menyelesaikan tahanan.
+            </p>
+            <p class="text-xs text-amber-200 bg-amber-500/15 border border-amber-400/30 rounded-xl px-3 py-2">
+              <strong>Pengingat Keselamatan:</strong> Jika lelah berlebihan atau muncul nyeri tidak wajar sebelum timer selesai, turunkan posisi secara perlahan dan istirahat.
+            </p>
+          </div>
+
+          <!-- Panel Kontrol Timer -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col items-center text-center min-w-[280px] sm:min-w-[330px]">
+            <p id="timer-movement-label" class="text-xs font-bold uppercase tracking-wider text-emerald-300">
+              Gerakan Terpilih: Sikap Berdiri Satu Kaki
+            </p>
+
+            <div id="timer-ring" class="my-4 w-32 h-32 rounded-full border-4 border-emerald-400/70 bg-slate-900/70 flex flex-col items-center justify-center">
+              <span id="timer-display" class="text-3xl sm:text-4xl font-extrabold tabular-nums text-white">00:20</span>
+              <span id="timer-status-text" class="text-[11px] font-medium text-emerald-200 mt-0.5">Siap</span>
+            </div>
+
+            <!-- Pilihan Durasi -->
+            <div class="flex items-center justify-center gap-2 mb-3">
+              <button type="button" onclick="setTimerDuration(15)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/15 cursor-pointer">15 dtk</button>
+              <button type="button" onclick="setTimerDuration(20)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/30 hover:bg-emerald-500/40 border border-emerald-400/50 cursor-pointer">20 dtk</button>
+              <button type="button" onclick="setTimerDuration(30)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/15 cursor-pointer">30 dtk</button>
+            </div>
+
+            <!-- Tombol Mulai / Jeda / Reset & Suara -->
+            <div class="flex flex-wrap items-center justify-center gap-2 w-full">
+              <button type="button" id="btn-timer-start" onclick="toggleTimer()" class="flex-1 min-w-[100px] px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+                Mulai
+              </button>
+              <button type="button" onclick="resetTimer()" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition cursor-pointer">
+                Reset
+              </button>
+              <button type="button" id="btn-sound-toggle" onclick="toggleSound()" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-emerald-100 border border-white/15 transition cursor-pointer" title="Aktifkan/Matikan Suara">
+                Suara: ON
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Kategori Gerakan -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">Panduan 6 Bentuk Gerak Statis &amp; Kebugaran</h3>
+          <p class="text-sm text-slate-600">Dilengkapi ilustrasi SVG, tahapan teknik, otot/kemampuan terlatih, kesalahan umum, dan alternatif inklusif.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="practice-filter-group">
+          <button type="button" onclick="filterMovements('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer">Semua (6)</button>
+          <button type="button" onclick="filterMovements('keseimbangan')" data-filter="keseimbangan" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer">Keseimbangan</button>
+          <button type="button" onclick="filterMovements('kekuatan')" data-filter="kekuatan" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer">Kekuatan / Tahan</button>
+          <button type="button" onclick="filterMovements('peregangan')" data-filter="peregangan" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer">Peregangan Statis</button>
+        </div>
+      </div>
+
+      <!-- Kontainer Kartu Gerakan (Di-render Dinamis oleh JS agar rapi & mudah dipilih ke Timer) -->
+      <div id="movements-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: AKTIVITAS INDIVIDU & KELOMPOK + LKPD INTERAKTIF               -->
+    <!-- ===================================================================== -->
+    <section id="panel-lkpd" role="tabpanel" aria-labelledby="tab-lkpd" class="hidden space-y-8">
+      <!-- Aktivitas Individu & Kelompok -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Mandiri &amp; Adaptif</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-0.5">Aktivitas Individu: Eksplorasi Durasi Aman</h3>
+          <ol class="mt-3 space-y-2.5 text-sm text-slate-700 list-decimal list-inside">
+            <li>Lakukan pemanasan ringan selama 3–5 menit di area yang rata dan aman.</li>
+            <li>Pilih minimal <strong>3 gerakan statis</strong> (misalnya: berdiri satu kaki, wall sit, dan peregangan bahu/kaki).</li>
+            <li>Catat durasi tahan (15–30 detik) dan tingkat kenyamanan tubuhmu pada LKPD di bawah.</li>
+            <li>Pilih alternatif gerakan inklusif apabila ada bagian tubuh yang terasa kaku atau kurang stabil.</li>
+          </ol>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Kolaborasi &amp; Saling Jaga</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-0.5">Aktivitas Kelompok: Observasi Teknik &amp; Keselamatan</h3>
+          <ol class="mt-3 space-y-2.5 text-sm text-slate-700 list-decimal list-inside">
+            <li>Bentuk kelompok beranggotakan 3–4 siswa secara inklusif dan saling mendukung.</li>
+            <li>Satu siswa mempraktikkan gerakan statis (misalnya plank atau berdiri satu kaki), sementara anggota lain mengamati postur dan mengatur waktu.</li>
+            <li>Berikan umpan balik sopan dan membangun terkait posisi punggung, lutut, dan napas.</li>
+            <li>Diskusikan 1 modifikasi gerakan agar ramah bagi teman yang baru berlatih.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Form LKPD Interaktif -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Lembar Kerja Peserta Didik</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">LKPD Interaktif — Gerak Statis</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Isi langsung di halaman ini. Anda dapat mengunduh ringkasan (.txt) atau mencetak halaman LKPD.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button type="button" onclick="downloadLkpdSummary()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Unduh Ringkasan (.TXT)
+            </button>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Cetak LKPD
+            </button>
+          </div>
+        </div>
+
+        <form id="lkpd-form" class="mt-6 space-y-6">
+          <!-- Identitas Siswa -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="lkpd-nama" class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nama Peserta Didik</label>
+              <input id="lkpd-nama" type="text" placeholder="Contoh: Rafi Pratama" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="lkpd-kelas" class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Kelas / No. Absen</label>
+              <input id="lkpd-kelas" type="text" placeholder="Contoh: X-2 / 14" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="lkpd-kelompok" class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Kelompok (Bila Kelompok)</label>
+              <input id="lkpd-kelompok" type="text" placeholder="Contoh: Kelompok 3" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+
+          <!-- Tugas 1: Perbedaan Konsep -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+            <label for="lkpd-q1" class="block text-sm font-bold text-slate-900">
+              Tugas 1 — Perbedaan Gerak Statis &amp; Gerak Dinamis: Jelaskan dengan bahasamu sendiri apa perbedaan utamanya dan beri masing-masing 1 contoh aktivitas sehari-hari atau olahraga.
+            </label>
+            <textarea id="lkpd-q1" rows="3" placeholder="Tuliskan jawabanmu di sini..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <!-- Tugas 2: Tabel Catatan Praktik -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 border border-emerald-200/70 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Tugas 2 — Catatan Praktik Gerak Statis</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white rounded-xl overflow-hidden border border-slate-200">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-800">
+                    <th class="py-2.5 px-3 font-bold">Nama Gerakan</th>
+                    <th class="py-2.5 px-3 font-bold">Durasi Tahan (detik)</th>
+                    <th class="py-2.5 px-3 font-bold">Otot / Kemampuan Terlatih</th>
+                    <th class="py-2.5 px-3 font-bold">Catatan Postur / Modifikasi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-2 px-3 font-semibold">Berdiri Satu Kaki</td>
+                    <td class="py-2 px-3"><input id="lkpd-dur-1" type="text" placeholder="20 dtk" class="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" /></td>
+                    <td class="py-2 px-3"><input id="lkpd-otot-1" type="text" placeholder="Keseimbangan, otot tungkai &amp; pergelangan kaki" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" /></td>
+                    <td class="py-2 px-3"><input id="lkpd-cat-1" type="text" placeholder="Pandangan lurus ke depan, bahu rileks" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" /></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-semibold">Plank / Wall Sit</td>
+                    <td class="py-2 px-3"><input id="lkpd-dur-2" type="text" placeholder="15–20 dtk" class="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" /></td>
+                    <td class="py-2 px-3"><input id="lkpd-otot-2" type="text" placeholder="Otot inti (core), bahu, paha depan (quadriceps)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" /></td>
+                    <td class="py-2 px-3"><input id="lkpd-cat-2" type="text" placeholder="Pinggul tidak turun/terangkat berlebihan" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" /></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-semibold">Peregangan Statis</td>
+                    <td class="py-2 px-3"><input id="lkpd-dur-3" type="text" placeholder="20 dtk" class="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" /></td>
+                    <td class="py-2 px-3"><input id="lkpd-otot-3" type="text" placeholder="Kelenturan otot bahu, lengan, kaki, atau punggung" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" /></td>
+                    <td class="py-2 px-3"><input id="lkpd-cat-3" type="text" placeholder="Tarikan nyaman tanpa nyeri tajam" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tugas 3: Keselamatan & Inklusivitas -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+            <label for="lkpd-q3" class="block text-sm font-bold text-slate-900">
+              Tugas 3 — Keselamatan &amp; Modifikasi Inklusif: Mengapa kita harus menghormati batas kemampuan tubuh dan bagaimana cara membantu teman yang kesulitan menahan suatu posisi?
+            </label>
+            <textarea id="lkpd-q3" rows="3" placeholder="Tuliskan jawabanmu di sini..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: EVALUASI INTERAKTIF (10 PILIHAN GANDA & 5 SOAL URAIAN)         -->
+    <!-- ===================================================================== -->
+    <section id="panel-evaluasi" role="tabpanel" aria-labelledby="tab-evaluasi" class="hidden space-y-8">
+      <!-- Ringkasan Skor & Kontrol -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Uji Pemahaman</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Evaluasi Gerak Statis (10 Pilihan Ganda &amp; 5 Uraian)</h2>
+          <p class="text-sm text-slate-600 mt-1">Pilih jawaban pada 10 soal pilihan ganda lalu klik <strong>Periksa Nilai PG</strong>. Anda juga dapat membuka kunci &amp; pembahasan soal uraian.</p>
+        </div>
+        <div id="pg-score-badge" class="bg-emerald-50 border border-emerald-200 rounded-2xl px-5 py-3 text-center shrink-0">
+          <p class="text-xs font-bold uppercase text-emerald-700">Skor Pilihan Ganda</p>
+          <p id="pg-score-value" class="text-2xl font-extrabold text-emerald-900 mt-0.5">— / 10</p>
+        </div>
+      </div>
+
+      <!-- Bagian A: 10 Soal Pilihan Ganda -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <h3 class="text-lg font-bold text-slate-900">Bagian A: 10 Soal Pilihan Ganda</h3>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button type="button" onclick="gradeMultipleChoice()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+              Periksa Nilai PG
+            </button>
+            <button type="button" onclick="resetMultipleChoice()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Ulangi PG
+            </button>
+          </div>
+        </div>
+
+        <div id="mc-questions-container" class="space-y-5"></div>
+      </div>
+
+      <!-- Bagian B: 5 Soal Uraian -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Bagian B: 5 Soal Uraian</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Tuliskan jawabanmu terlebih dahulu, lalu buka kunci jawaban dan pembahasan untuk mencocokkan pemahaman.</p>
+          </div>
+          <button type="button" onclick="toggleAllEssays()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer no-print">
+            Tampilkan / Sembunyikan Semua Pembahasan Uraian
+          </button>
+        </div>
+
+        <div id="essay-questions-container" class="space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: RUBRIK PENILAIAN, REFLEKSI & KESIMPULAN                        -->
+    <!-- ===================================================================== -->
+    <section id="panel-rubrik" role="tabpanel" aria-labelledby="tab-rubrik" class="hidden space-y-8">
+      <!-- Rubrik Pengetahuan & Keterampilan -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Panduan Asesmen</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Rubrik Penilaian Pengetahuan &amp; Keterampilan</h2>
+
+        <div class="overflow-x-auto mt-5">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                <th class="py-3 px-4 font-bold">Aspek Penilaian</th>
+                <th class="py-3 px-4 font-bold text-emerald-800">Sangat Baik (4)</th>
+                <th class="py-3 px-4 font-bold text-blue-800">Baik (3)</th>
+                <th class="py-3 px-4 font-bold text-amber-800">Cukup (2)</th>
+                <th class="py-3 px-4 font-bold text-rose-800">Perlu Bimbingan (1)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-3 px-4 font-bold text-slate-900">Pengetahuan: Pengertian &amp; Perbedaan Konsep</td>
+                <td class="py-3 px-4 text-slate-700">Menjelaskan gerak statis, perbedaannya dengan gerak dinamis, serta membedakan keseimbangan &amp; peregangan statis secara tepat dan runtut.</td>
+                <td class="py-3 px-4 text-slate-700">Menjelaskan gerak statis dan perbedaannya dengan gerak dinamis dengan tepat, namun ada sedikit rincian konsep yang kurang lengkap.</td>
+                <td class="py-3 px-4 text-slate-700">Memahami gagasan dasar gerak statis tetapi masih tertukar pada satu bagian pembedaan konsep.</td>
+                <td class="py-3 px-4 text-slate-700">Belum dapat menjelaskan pengertian gerak statis maupun perbedaannya secara tepat.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-slate-900">Pengetahuan: Manfaat &amp; Keselamatan</td>
+                <td class="py-3 px-4 text-slate-700">Menguraikan manfaat fisik dan prinsip keselamatan/inklusivitas secara jelas dengan contoh yang relevan.</td>
+                <td class="py-3 px-4 text-slate-700">Menyebutkan manfaat utama dan aturan keselamatan dasar dengan tepat.</td>
+                <td class="py-3 px-4 text-slate-700">Menyebutkan manfaat atau aturan keselamatan secara umum tanpa uraian jelas.</td>
+                <td class="py-3 px-4 text-slate-700">Belum memahami pentingnya pemanasan, batas tubuh, dan modifikasi aman.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-slate-900">Keterampilan: Teknik &amp; Kontrol Postur</td>
+                <td class="py-3 px-4 text-slate-700">Melakukan gerakan statis dengan postur terkendali, napas terjaga, dan durasi sesuai kemampuan secara aman.</td>
+                <td class="py-3 px-4 text-slate-700">Melakukan gerakan dengan cukup baik; terdapat sedikit goyangan atau koreksi kecil yang cepat diperbaiki.</td>
+                <td class="py-3 px-4 text-slate-700">Memerlukan bantuan/koreksi berulang pada posisi tubuh atau menggunakan modifikasi dasar agar tetap stabil.</td>
+                <td class="py-3 px-4 text-slate-700">Kesulitan mempertahankan posisi awal yang aman dan membutuhkan pendampingan intensif.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-slate-900">Keterampilan: Sikap Aman &amp; Inklusif</td>
+                <td class="py-3 px-4 text-slate-700">Menghormati batas tubuh sendiri, mendukung teman sebaya, dan menerapkan modifikasi gerakan secara positif.</td>
+                <td class="py-3 px-4 text-slate-700">Menjaga keselamatan diri dan bersikap kooperatif dalam kelompok.</td>
+                <td class="py-3 px-4 text-slate-700">Kadang melampaui batas nyaman atau kurang aktif memberi umpan balik kepada teman.</td>
+                <td class="py-3 px-4 text-slate-700">Mengabaikan arahan keselamatan atau kurang terlibat dalam aktivitas kelas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Refleksi Pembelajaran Interaktif -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Evaluasi Diri</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Refleksi Pembelajaran</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <label for="refl-1" class="block text-xs font-bold text-slate-800 mb-2">1. Hal baru apa yang paling kamu pahami tentang gerak statis hari ini?</label>
+            <textarea id="refl-1" rows="3" placeholder="Tuliskan refleksimu..." class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <label for="refl-2" class="block text-xs font-bold text-slate-800 mb-2">2. Gerakan mana yang paling menantang dan modifikasi apa yang paling membantumu?</label>
+            <textarea id="refl-2" rows="3" placeholder="Tuliskan refleksimu..." class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <label for="refl-3" class="block text-xs font-bold text-slate-800 mb-2">3. Bagaimana kamu akan menerapkan gerak statis &amp; sikap aman dalam keseharian?</label>
+            <textarea id="refl-3" rows="3" placeholder="Tuliskan refleksimu..." class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+        </div>
+
+        <div class="flex justify-end no-print">
+          <button type="button" onclick="saveReflectionFeedback()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Simpan Catatan Refleksi Sesi Ini
+          </button>
+        </div>
+      </div>
+
+      <!-- Kesimpulan -->
+      <div class="bg-gradient-to-br from-emerald-900 to-teal-800 text-white rounded-2xl p-6 sm:p-7 shadow-md">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-200">Penutup Materi</span>
+        <h3 class="text-xl sm:text-2xl font-bold mt-1">Kesimpulan</h3>
+        <p class="text-sm sm:text-base text-emerald-50 mt-3 leading-relaxed">
+          <strong>Gerak statis</strong> merupakan kemampuan mempertahankan posisi tubuh secara terkendali pada titik tumpu tertentu tanpa perpindahan tempat secara menyeluruh. Gerak statis berbeda dari <strong>gerak dinamis</strong> yang melibatkan perpindahan dan perubahan gerak berkelanjutan, serta memiliki kekhususan antara <strong>keseimbangan statis</strong>, latihan ketahanan/kekuatan posisi, dan <strong>peregangan statis</strong>. Dengan memadukan teknik yang tepat, pemanasan, penghargaan terhadap batas tubuh, serta sikap inklusif bagi setiap peserta didik, gerak statis menjadi fondasi kebugaran yang aman dan bermanfaat dalam kehidupan sehari-hari.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs sm:text-sm text-slate-500 no-print">
+    <div class="max-w-7xl mx-auto px-4">
+      Media Pembelajaran Interaktif PJOK Kelas X SMA — Materi <strong>Gerak Statis</strong> • Dirancang untuk pembelajaran aman, aktif, dan inklusif.
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT INTERAKTIF: NAVIGASI, PETA KONSEP, TIMER, LKPD & EVALUASI -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DATA PETA KONSEP
+    // -----------------------------------------------------------------------
+    const conceptNodes = {
+      pusat: {
+        title: "Gerak Statis",
+        desc: "Aktivitas mempertahankan posisi atau sikap tubuh tertentu dalam jangka waktu singkat tanpa perpindahan tempat secara menyeluruh, dengan mengandalkan kontrol otot dan keseimbangan."
+      },
+      perbedaan: {
+        title: "Pengertian & Perbedaan (Statis vs Dinamis)",
+        desc: "Gerak statis mempertahankan sikap tubuh pada posisi relatif tetap, sedangkan gerak dinamis melibatkan perpindahan dan pergerakan berulang seperti berlari, melompat, atau menggiring bola."
+      },
+      bentuk: {
+        title: "Bentuk & Fokus Latihan",
+        desc: "Gerak statis dapat diarahkan untuk melatih keseimbangan statis, ketahanan/kekuatan otot menahan posisi, maupun peregangan statis untuk kelenturan."
+      },
+      keseimbangan: {
+        title: "Keseimbangan Statis",
+        desc: "Kemampuan menjaga pusat gravitasi tubuh di atas bidang tumpu dalam keadaan diam, misalnya sikap berdiri satu kaki dengan kontrol postur yang stabil."
+      },
+      kekuatan: {
+        title: "Kekuatan & Ketahanan Otot Tahan",
+        desc: "Melatih otot inti, tungkai, dan bahu untuk bertahan pada posisi tertentu secara aman, seperti plank, wall sit, atau jongkok bertahan (squat hold)."
+      },
+      peregangan: {
+        title: "Peregangan Statis",
+        desc: "Mengulur otot hingga batas tarikan yang nyaman lalu menahannya tanpa sentakan (umumnya 15–30 detik) untuk membantu kelenturan dan relaksasi otot."
+      },
+      praktik: {
+        title: "Praktik Terstruktur & Bertahap",
+        desc: "Setiap gerakan dilatihkan melalui posisi awal, tahapan pelaksanaan, posisi akhir, serta pengaturan waktu (15–30 detik) dan napas yang teratur."
+      },
+      keselamatan: {
+        title: "Keselamatan & Inklusivitas",
+        desc: "Mengutamakan pemanasan, mengenali batas tubuh (hindari nyeri tajam), menggunakan matras/bidang aman, dan menyediakan alternatif gerakan sesuai kemampuan tiap siswa."
+      }
+    };
+
+    function selectConceptNode(key) {
+      const item = conceptNodes[key];
+      if (!item) return;
+      document.getElementById("concept-detail-title").textContent = item.title;
+      document.getElementById("concept-detail-desc").textContent = item.desc;
+    }
+
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("hidden");
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. DATA 6 GERAKAN STATIS (ILUSTRASI SVG + TEKNIK + INKLUSIVITAS)
+    // -----------------------------------------------------------------------
+    const movements = [
+      {
+        id: "berdiri-satu-kaki",
+        title: "1. Sikap Berdiri Satu Kaki",
+        category: "keseimbangan",
+        categoryLabel: "Keseimbangan Statis",
+        defaultSec: 20,
+        dailyExample: "Menjaga keseimbangan saat memakai sepatu atau melangkah di permukaan tidak rata.",
+        muscles: "Keseimbangan statis, otot pergelangan kaki, betis (gastrocnemius/soleus), paha, dan otot inti (core).",
+        startPos: "Berdiri tegak dengan kedua kaki selebar pinggul, tangan di pinggang atau terentang ringan, pandangan lurus ke satu titik diam di depan.",
+        steps: "Pindahkan berat badan secara perlahan ke satu kaki tumpu, lalu angkat kaki lainnya sehingga lutut sedikit tertekuk atau kaki terangkat ke depan/samping tanpa menyentuh lantai.",
+        endPos: "Tubuh tegak sejajar, panggul rata, napas tetap tenang dan teratur selama durasi yang ditetapkan, lalu turunkan kaki perlahan.",
+        mistakes: "Mengunci lutut tumpu terlalu keras, membungkukkan badan ke depan, menahan napas, atau menunduk melihat lantai terus-menerus.",
+        fix: "Jaga mikro-fleksi (sedikit kelenturan) pada lutut tumpu, tegakkan dada, fokuskan pandangan ke titik sejajar mata, dan bernapas teratur.",
+        inclusive: "Boleh menyentuhkan ujung jari kaki yang terangkat ke lantai sebagai penyeimbang ringan, atau berdiri dekat dinding/kursi kokoh untuk pegangan ringan bila diperlukan.",
+        svg: `
+          <svg viewBox="0 0 220 150" class="w-full h-36" role="img" aria-label="Ilustrasi sikap berdiri satu kaki">
+            <line x1="20" y1="132" x2="200" y2="132" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="105" cy="132" rx="28" ry="4" fill="#cbd5e1"/>
+            <!-- Kepala -->
+            <circle cx="105" cy="34" r="11" fill="#059669"/>
+            <!-- Badan -->
+            <line x1="105" y1="45" x2="105" y2="86" stroke="#059669" stroke-width="7" stroke-linecap="round"/>
+            <!-- Tangan di pinggang -->
+            <path d="M 105 56 L 86 68 L 96 76" fill="none" stroke="#047857" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 105 56 L 124 68 L 114 76" fill="none" stroke="#047857" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Kaki tumpu -->
+            <line x1="105" y1="86" x2="105" y2="131" stroke="#065f46" stroke-width="7" stroke-linecap="round"/>
+            <!-- Kaki terangkat -->
+            <path d="M 105 86 L 128 96 L 124 118" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`
+      },
+      {
+        id: "squat-hold",
+        title: "2. Sikap Jongkok Bertahan (Squat Hold)",
+        category: "kekuatan",
+        categoryLabel: "Kekuatan & Ketahanan Tahan",
+        defaultSec: 20,
+        dailyExample: "Mengambil barang yang berada di rak bawah atau posisi siap siaga rendah dalam olahraga.",
+        muscles: "Kekuatan dan ketahanan otot paha depan (quadriceps), bokong (gluteus), paha belakang (hamstring), dan core.",
+        startPos: "Berdiri dengan kaki terbuka selebar bahu atau sedikit lebih lebar, ujung kaki mengarah sedikit keluar (sekitar 10–15 derajat), tangan di depan dada.",
+        steps: "Dorong pinggul ke belakang dan tekuk lutut perlahan hingga posisi setengah jongkok/jongkok nyaman dengan dada tetap terangkat.",
+        endPos: "Tahan posisi hingga waktu habis dengan berat badan merata pada telapak kaki (tidak bertumpu pada ujung jari saja), lalu dorong lantai untuk berdiri kembali.",
+        mistakes: "Lutut mengarah masuk ke dalam (valgus), punggung membungkuk membulat, atau tumit terangkat sehingga condong ke depan.",
+        fix: "Arahkan lutut sejajar dengan arah ujung jari kaki, jaga dada tetap terbuka, dan ratakan tumpuan tumit serta telapak kaki.",
+        inclusive: "Turunkan posisi hanya pada sudut jongkok dangkal (semi-squat) yang nyaman, atau gunakan sandaran kursi/dinding di belakang untuk membantu kontrol.",
+        svg: `
+          <svg viewBox="0 0 220 150" class="w-full h-36" role="img" aria-label="Ilustrasi sikap jongkok bertahan atau squat hold">
+            <line x1="20" y1="132" x2="200" y2="132" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <!-- Kepala & badan condong wajar -->
+            <circle cx="116" cy="48" r="10.5" fill="#2563eb"/>
+            <line x1="114" y1="58" x2="96" y2="88" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+            <!-- Lengan di depan -->
+            <path d="M 108 66 L 136 70 L 146 66" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Paha & betis -->
+            <path d="M 96 88 L 128 96 L 122 131" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`
+      },
+      {
+        id: "plank",
+        title: "3. Plank (Posisi Menahan Tubuh)",
+        category: "kekuatan",
+        categoryLabel: "Kekuatan Inti & Stabilitas",
+        defaultSec: 20,
+        dailyExample: "Menjaga kestabilan tubuh bagian tengah saat mendorong atau menopang beban.",
+        muscles: "Otot inti perut (abdominis/transverse abdominis), otot punggung bawah, bahu, dan otot paha.",
+        startPos: "Mulai di atas matras dengan posisi tengkurap, lalu letakkan kedua lengan bawah (siku tepat di bawah bahu) atau telapak tangan dengan jarak selebar bahu.",
+        steps: "Angkat pinggul dan tubuh hingga membentuk garis lurus relatif rata dari kepala, punggung, hingga tumit (atau lutut bila modifikasi).",
+        endPos: "Pertahankan garis tubuh tetap stabil tanpa menjatuhkan pinggul ke lantai atau mengangkat bokong terlalu tinggi, lalu turunkan lutut perlahan saat selesai.",
+        mistakes: "Pinggul melorot ke bawah sehingga punggung bawah melengkung tajam, atau bokong terlalu tinggi menyerupai huruf V terbalik.",
+        fix: "Kencangkan otot perut dan bokong secara lembut, posisikan siku tepat di bawah bahu, dan arahkan pandangan ke matras agar leher netral.",
+        inclusive: "Lakukan <strong>Knee Plank</strong> (bertumpu pada lutut di atas matras) atau <strong>Incline Plank</strong> (tangan bertumpu pada meja/bangku kokoh) untuk mengurangi beban.",
+        svg: `
+          <svg viewBox="0 0 220 150" class="w-full h-36" role="img" aria-label="Ilustrasi gerakan plank menahan tubuh">
+            <line x1="18" y1="124" x2="202" y2="124" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <rect x="25" y="118" width="170" height="6" rx="3" fill="#e2e8f0"/>
+            <!-- Kepala -->
+            <circle cx="164" cy="70" r="10" fill="#059669"/>
+            <!-- Garis tubuh lurus -->
+            <line x1="154" y1="76" x2="52" y2="104" stroke="#059669" stroke-width="7" stroke-linecap="round"/>
+            <!-- Lengan bawah tumpuan -->
+            <path d="M 136 81 L 136 118 L 154 118" fill="none" stroke="#047857" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Ujung kaki -->
+            <line x1="52" y1="104" x2="42" y2="118" stroke="#065f46" stroke-width="5.5" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: "wall-sit",
+        title: "4. Wall Sit (Duduk Bersandar pada Dinding)",
+        category: "kekuatan",
+        categoryLabel: "Kekuatan & Daya Tahan Tungkai",
+        defaultSec: 20,
+        dailyExample: "Menguatkan otot paha untuk aktivitas naik-turun tangga atau bertahan pada posisi rendah.",
+        muscles: "Otot paha depan (quadriceps femoris), otot bokong, dan ketahanan isometrik tungkai bawah.",
+        startPos: "Berdiri membelakangi dinding rata dengan jarak kaki sekitar 40–50 cm dari dinding dan kaki selebar bahu.",
+        steps: "Geser punggung turun perlahan menempel pada dinding sambil menekuk lutut hingga posisi menyerupai duduk di kursi (sudut nyaman, tidak perlu terlalu dalam).",
+        endPos: "Tahan posisi dengan punggung dan bahu menempel nyaman pada dinding serta pandangan lurus ke depan, lalu dorong tumit perlahan untuk kembali berdiri.",
+        mistakes: "Lutut melewati ujung jari kaki secara berlebihan sehingga memberi tekanan berlebih pada lutut, atau menahan napas.",
+        fix: "Atur jarak kaki dari dinding agar tulang kering mendekati tegak lurus dan lutut tetap sejajar arah jari kaki, serta bernapas teratur.",
+        inclusive: "Pilih sudut tekukan lutut yang lebih tinggi (lebih dangkal) dan persingkat durasi (10–15 detik) bagi pemula atau yang baru pulih kelelahan otot.",
+        svg: `
+          <svg viewBox="0 0 220 150" class="w-full h-36" role="img" aria-label="Ilustrasi gerakan wall sit bersandar di dinding">
+            <!-- Dinding kiri -->
+            <rect x="52" y="20" width="8" height="114" rx="3" fill="#64748b"/>
+            <!-- Lantai -->
+            <line x1="25" y1="134" x2="195" y2="134" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <!-- Kepala & punggung menempel dinding -->
+            <circle cx="71" cy="48" r="10" fill="#2563eb"/>
+            <line x1="71" y1="58" x2="71" y2="94" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+            <!-- Paha horizontal & betis turun -->
+            <path d="M 71 94 L 116 94 L 116 133" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`
+      },
+      {
+        id: "peregangan-statis",
+        title: "5. Peregangan Statis (Tangan, Bahu, Kaki & Punggung)",
+        category: "peregangan",
+        categoryLabel: "Peregangan Statis",
+        defaultSec: 20,
+        dailyExample: "Melemaskan bahu dan punggung setelah duduk lama di kelas atau mengangkat tas sekolah.",
+        muscles: "Kelenturan otot deltoid/bahu, trisep/lengan, paha belakang (hamstring), betis, dan otot punggung.",
+        startPos: "Duduk tegak di kursi/matras atau berdiri nyaman dengan kaki selebar bahu, bahu diturunkan rileks.",
+        steps: "Arahkan satu lengan menyilang di depan dada dan tahan ringan dengan lengan lain (atau raih peregangan kaki/punggung secara perlahan) hingga terasa tarikan halus yang nyaman.",
+        endPos: "Tahan posisi tanpa mengayun atau memantul selama 15–30 detik sambil bernapas dalam dan teratur, lalu lepaskan perlahan.",
+        mistakes: "Menghentakkan/memantulkan gerakan (<em>ballistic</em>), menarik sendi terlalu keras hingga nyeri tajam, atau mengangkat bahu ke arah telinga.",
+        fix: "Lakukan gerakan perlahan dan mulus, berhenti pada sensasi tarikan ringan, dan turunkan bahu menjauhi telinga.",
+        inclusive: "Dapat dilakukan sambil duduk di kursi (sangat ramah untuk berbagai kondisi mobilitas), mengurangi jangkauan tarikan, atau mengganti posisi kaki sesuai kenyamanan.",
+        svg: `
+          <svg viewBox="0 0 220 150" class="w-full h-36" role="img" aria-label="Ilustrasi peregangan statis bahu dan lengan">
+            <line x1="25" y1="132" x2="195" y2="132" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="110" cy="34" r="10.5" fill="#d97706"/>
+            <line x1="110" y1="45" x2="110" y2="90" stroke="#d97706" stroke-width="7" stroke-linecap="round"/>
+            <!-- Lengan menyilang di dada -->
+            <path d="M 110 56 L 142 64 L 84 66" fill="none" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Kaki berdiri -->
+            <line x1="110" y1="90" x2="94" y2="131" stroke="#b45309" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="110" y1="90" x2="126" y2="131" stroke="#b45309" stroke-width="6.5" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: "keseimbangan-statis-lanjutan",
+        title: "6. Gerakan Keseimbangan Statis Terkendali",
+        category: "keseimbangan",
+        categoryLabel: "Keseimbangan Statis",
+        defaultSec: 20,
+        dailyExample: "Melatih fokus dan kestabilan tubuh saat berlatih senam lantai, bela diri, atau permainan.",
+        muscles: "Keseimbangan statis, otot penstabil panggul, otot inti (core), dan otot tungkai bawah.",
+        startPos: "Berdiri tegak dengan kedua kaki rapat atau selebar pinggul, lengan di samping badan atau direntangkan perlahan untuk membantu keseimbangan.",
+        steps: "Tumpukan berat badan pada satu kaki, lalu condongkan badan sedikit ke depan sambil mengangkat satu kaki ke belakang secara terkendali (posisi seimbang sederhana, tidak perlu terlalu tinggi).",
+        endPos: "Pertahankan posisi tetap stabil selama hitungan timer dengan tatapan fokus ke depan, lalu kembali ke posisi berdiri tegak secara perlahan.",
+        mistakes: "Panggul miring/terbuka berlebihan, kaki tumpu goyah tanpa kontrol, atau terlalu tergesa-gesa saat masuk dan keluar dari posisi.",
+        fix: "Jaga panggul tetap menghadap ke arah yang sama dengan dada, rentangkan tangan untuk menjaga keseimbangan, dan bergerak perlahan.",
+        inclusive: "Gunakan ketinggian angkat kaki yang rendah, dekatkan tubuh ke dinding/meja ringan sebagai cadangan keseimbangan, atau fokus pada sikap berdiri satu kaki dengan variasi posisi tangan.",
+        svg: `
+          <svg viewBox="0 0 220 150" class="w-full h-36" role="img" aria-label="Ilustrasi gerakan keseimbangan statis terkendali">
+            <line x1="25" y1="132" x2="195" y2="132" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="118" cy="54" r="10" fill="#0d9488"/>
+            <!-- Badan sedikit condong -->
+            <line x1="114" y1="63" x2="96" y2="92" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/>
+            <!-- Tangan terentang -->
+            <line x1="106" y1="74" x2="136" y2="82" stroke="#14b8a6" stroke-width="5" stroke-linecap="round"/>
+            <line x1="106" y1="74" x2="80" y2="66" stroke="#14b8a6" stroke-width="5" stroke-linecap="round"/>
+            <!-- Kaki tumpu & kaki belakang -->
+            <line x1="96" y1="92" x2="96" y2="131" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+            <line x1="96" y1="92" x2="62" y2="100" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round"/>
+          </svg>`
+      }
+    ];
+
+    function renderMovements(filter = "all") {
+      const grid = document.getElementById("movements-grid");
+      if (!grid) return;
+
+      const filtered = filter === "all" ? movements : movements.filter(m => m.category === filter);
+
+      grid.innerHTML = filtered.map(m => `
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  ${m.categoryLabel}
+                </span>
+                <h4 class="text-lg font-bold text-slate-900 mt-2">${m.title}</h4>
+              </div>
+              <button type="button" onclick="selectMovementForTimer('${m.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                Pakai di Timer (${m.defaultSec}d)
+              </button>
+            </div>
+
+            <!-- Ilustrasi SVG -->
+            <div class="mt-4 bg-slate-50 border border-slate-200/70 rounded-xl p-2">
+              ${m.svg}
+            </div>
+
+            <!-- Tahapan -->
+            <div class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
+              <p><strong class="text-slate-900">Posisi Awal:</strong> ${m.startPos}</p>
+              <p><strong class="text-slate-900">Tahapan Pelaksanaan:</strong> ${m.steps}</p>
+              <p><strong class="text-slate-900">Posisi Akhir:</strong> ${m.endPos}</p>
+              <p><strong class="text-emerald-800">Otot &amp; Kemampuan Dilatih:</strong> ${m.muscles}</p>
+              <p><strong class="text-slate-900">Contoh Sehari-hari:</strong> ${m.dailyExample}</p>
+            </div>
+
+            <!-- Kesalahan & Perbaikan -->
+            <div class="mt-4 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs sm:text-sm space-y-1.5">
+              <p class="font-bold text-amber-950">Kesalahan Umum &amp; Cara Memperbaiki:</p>
+              <p class="text-slate-700"><strong>Kesalahan:</strong> ${m.mistakes}</p>
+              <p class="text-slate-800"><strong>Perbaikan:</strong> ${m.fix}</p>
+            </div>
+
+            <!-- Alternatif Inklusif -->
+            <div class="mt-3 p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs sm:text-sm">
+              <p class="font-bold text-blue-950">Alternatif Gerakan Inklusif (Kemampuan Berbeda):</p>
+              <p class="text-slate-700 mt-1 leading-relaxed">${m.inclusive}</p>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterMovements(category) {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === category;
+        btn.className = active
+          ? "filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer"
+          : "filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer";
+      });
+      renderMovements(category);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. LOGIKA TIMER LATIHAN + AUDIO WEB AUDIO API (TANPA FILE EKSTERNAL)
+    // -----------------------------------------------------------------------
+    let timerDuration = 20;
+    let remainingSec = 20;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timer-display").textContent = formatTime(remainingSec);
+      const statusEl = document.getElementById("timer-status-text");
+      const ringEl = document.getElementById("timer-ring");
+      const startBtn = document.getElementById("btn-timer-start");
+
+      if (isTimerRunning) {
+        statusEl.textContent = "Sedang Berjalan";
+        ringEl.classList.add("timer-active-ring");
+        startBtn.textContent = "Jeda";
+      } else if (remainingSec === 0) {
+        statusEl.textContent = "Selesai!";
+        ringEl.classList.remove("timer-active-ring");
+        startBtn.textContent = "Mulai Lagi";
+      } else {
+        statusEl.textContent = remainingSec < timerDuration ? "Dijeda" : "Siap";
+        ringEl.classList.remove("timer-active-ring");
+        startBtn.textContent = "Mulai";
+      }
+    }
+
+    function playGentleCue(type = "done") {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(type === "done" ? 660 : 520, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.46);
+      } catch (err) {
+        // Mengabaikan error jika perangkat memblokir audio tanpa interaksi
+      }
+    }
+
+    function setTimerDuration(sec) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerDuration = sec;
+      remainingSec = sec;
+      updateTimerUI();
+      showToast(`Durasi timer diatur ke ${sec} detik.`);
+    }
+
+    function selectMovementForTimer(id) {
+      const found = movements.find(m => m.id === id);
+      if (!found) return;
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerDuration = found.defaultSec;
+      remainingSec = found.defaultSec;
+      document.getElementById("timer-movement-label").textContent = `Gerakan Terpilih: ${found.title}`;
+      updateTimerUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`"${found.title}" siap digunakan pada timer (${found.defaultSec} detik).`);
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        updateTimerUI();
+        return;
+      }
+
+      if (remainingSec <= 0) {
+        remainingSec = timerDuration;
+      }
+
+      isTimerRunning = true;
+      updateTimerUI();
+      playGentleCue("start");
+
+      timerInterval = setInterval(() => {
+        remainingSec -= 1;
+        if (remainingSec <= 0) {
+          remainingSec = 0;
+          clearInterval(timerInterval);
+          isTimerRunning = false;
+          updateTimerUI();
+          playGentleCue("done");
+          showToast("Waktu tahanan selesai! Turunkan posisi secara perlahan dan tarik napas.");
+        } else {
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      remainingSec = timerDuration;
+      updateTimerUI();
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("btn-sound-toggle").textContent = soundEnabled ? "Suara: ON" : "Suara: OFF";
+      showToast(soundEnabled ? "Notifikasi suara timer diaktifkan." : "Notifikasi suara timer dimatikan.");
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. LKPD: UNDUH RINGKASAN & REFLEKSI
+    // -----------------------------------------------------------------------
+    function downloadLkpdSummary() {
+      const nama = document.getElementById("lkpd-nama").value.trim() || "(Belum diisi)";
+      const kelas = document.getElementById("lkpd-kelas").value.trim() || "(Belum diisi)";
+      const kelompok = document.getElementById("lkpd-kelompok").value.trim() || "(Mandiri / Belum diisi)";
+      const q1 = document.getElementById("lkpd-q1").value.trim() || "(Belum diisi)";
+      const d1 = document.getElementById("lkpd-dur-1").value.trim() || "-";
+      const o1 = document.getElementById("lkpd-otot-1").value.trim() || "-";
+      const c1 = document.getElementById("lkpd-cat-1").value.trim() || "-";
+      const d2 = document.getElementById("lkpd-dur-2").value.trim() || "-";
+      const o2 = document.getElementById("lkpd-otot-2").value.trim() || "-";
+      const c2 = document.getElementById("lkpd-cat-2").value.trim() || "-";
+      const d3 = document.getElementById("lkpd-dur-3").value.trim() || "-";
+      const o3 = document.getElementById("lkpd-otot-3").value.trim() || "-";
+      const c3 = document.getElementById("lkpd-cat-3").value.trim() || "-";
+      const q3 = document.getElementById("lkpd-q3").value.trim() || "(Belum diisi)";
+
+      const content = [
+        "RINGKASAN LKPD PJOK KELAS X SMA — GERAK STATIS",
+        "==============================================",
+        `Nama      : ${nama}`,
+        `Kelas/Abs : ${kelas}`,
+        `Kelompok  : ${kelompok}`,
+        "",
+        "TUGAS 1 (Perbedaan Gerak Statis & Dinamis):",
+        q1,
+        "",
+        "TUGAS 2 (Catatan Praktik):",
+        `- Berdiri Satu Kaki | Durasi: ${d1} | Otot/Kemampuan: ${o1} | Catatan: ${c1}`,
+        `- Plank / Wall Sit  | Durasi: ${d2} | Otot/Kemampuan: ${o2} | Catatan: ${c2}`,
+        `- Peregangan Statis | Durasi: ${d3} | Otot/Kemampuan: ${o3} | Catatan: ${c3}`,
+        "",
+        "TUGAS 3 (Keselamatan & Modifikasi Inklusif):",
+        q3
+      ].join("\n");
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Ringkasan_LKPD_Gerak_Statis_Kelas_X.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Ringkasan LKPD (.TXT) berhasil diunduh.");
+    }
+
+    function saveReflectionFeedback() {
+      const r1 = document.getElementById("refl-1").value.trim();
+      const r2 = document.getElementById("refl-2").value.trim();
+      const r3 = document.getElementById("refl-3").value.trim();
+      if (!r1 && !r2 && !r3) {
+        showToast("Silakan tuliskan minimal satu poin refleksi terlebih dahulu.");
+        return;
+      }
+      showToast("Catatan refleksi tersimpan pada sesi pembelajaran ini.");
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. EVALUASI: 10 SOAL PILIHAN GANDA & 5 SOAL URAIAN
+    // -----------------------------------------------------------------------
+    const mcQuestions = [
+      {
+        q: "Apa yang dimaksud dengan gerak statis dalam aktivitas PJOK?",
+        options: [
+          "Berpindah tempat dengan cepat sambil melompat melewati rintangan",
+          "Mempertahankan posisi atau sikap tubuh tertentu pada titik tumpu tanpa berpindah tempat menyeluruh",
+          "Mengayunkan lengan dan kaki secara berulang tanpa henti selama 10 menit",
+          "Melakukan sprint jarak pendek dengan kecepatan maksimal"
+        ],
+        answer: 1,
+        explanation: "Gerak statis adalah mempertahankan sikap atau posisi tubuh pada posisi relatif tetap tanpa berpindah tempat secara menyeluruh."
+      },
+      {
+        q: "Manakah contoh aktivitas yang paling tepat menggambarkan gerak dinamis dibandingkan gerak statis?",
+        options: [
+          "Wall sit selama 20 detik",
+          "Berdiri satu kaki selama 15 detik",
+          "Berlari zig-zag melewati cone",
+          "Menahan posisi plank di matras"
+        ],
+        answer: 2,
+        explanation: "Berlari zig-zag melibatkan perpindahan posisi tubuh secara berkelanjutan, sehingga tergolong gerak dinamis."
+      },
+      {
+        q: "Pembedaan yang tepat antara keseimbangan statis dan peregangan statis adalah...",
+        options: [
+          "Keseimbangan statis melatih kelenturan otot, sedangkan peregangan statis melatih keseimbangan",
+          "Keseimbangan statis berfokus menjaga pusat gravitasi tetap stabil, sedangkan peregangan statis menahan uluran otot pada batas nyaman",
+          "Keseimbangan statis selalu dilakukan sambil berlari, sedangkan peregangan statis dilakukan dengan melompat",
+          "Keduanya tidak memiliki perbedaan sama sekali dalam ilmu PJOK"
+        ],
+        answer: 1,
+        explanation: "Keseimbangan statis menitikberatkan kestabilan posisi tubuh, sedangkan peregangan statis menahan regangan otot secara nyaman untuk kelenturan."
+      },
+      {
+        q: "Saat melakukan sikap berdiri satu kaki, kesalahan umum yang sebaiknya dihindari adalah...",
+        options: [
+          "Mengatur napas secara teratur",
+          "Mengarahkan pandangan ke titik fokus sejajar mata",
+          "Mengunci lutut tumpu terlalu keras dan menahan napas",
+          "Menjaga bahu tetap rileks"
+        ],
+        answer: 2,
+        explanation: "Mengunci lutut berlebihan dan menahan napas dapat mengurangi kontrol keseimbangan serta membuat tubuh cepat tegang."
+      },
+      {
+        q: "Otot utama yang banyak bekerja saat melakukan gerakan wall sit adalah...",
+        options: [
+          "Otot paha depan (quadriceps) dan otot tungkai/bokong",
+          "Otot jari-jari tangan saja",
+          "Otot leher bagian belakang saja",
+          "Otot betis saat berlari sprint"
+        ],
+        answer: 0,
+        explanation: "Wall sit menahan posisi duduk bersandar pada dinding sehingga sangat melatih ketahanan otot paha depan dan tungkai."
+      },
+      {
+        q: "Apa modifikasi inklusif yang paling tepat bagi siswa pemula yang belum kuat melakukan plank penuh di lantai?",
+        options: [
+          "Memaksa menahan plank selama 2 menit tanpa istirahat",
+          "Melakukan knee plank (bertumpu pada lutut di matras) atau incline plank dengan durasi singkat",
+          "Melompat dari posisi plank ke posisi berdiri berulang kali",
+          "Menahan napas selama mungkin agar otot cepat kuat"
+        ],
+        answer: 1,
+        explanation: "Modifikasi seperti knee plank atau incline plank menurunkan beban tumpuan agar tetap aman dan sesuai kemampuan siswa."
+      },
+      {
+        q: "Mengapa pemanasan penting dilakukan sebelum mempraktikkan gerak statis?",
+        options: [
+          "Agar siswa tidak perlu lagi bernapas selama latihan",
+          "Untuk mempersiapkan tubuh, meningkatkan aliran darah/kehangatan bertahap, dan mengurangi risiko cedera",
+          "Agar durasi latihan bisa diabaikan",
+          "Supaya otot menjadi kaku sebelum bergerak"
+        ],
+        answer: 1,
+        explanation: "Pemanasan membantu mempersiapkan sistem gerak dan mengurangi risiko cedera saat tubuh menjalani latihan."
+      },
+      {
+        q: "Jika saat melakukan peregangan statis terasa nyeri tajam atau ngilu pada sendi, tindakan yang paling tepat adalah...",
+        options: [
+          "Menarik peregangan lebih kuat agar cepat lentur",
+          "Mengurangi tarikan atau menghentikan gerakan lalu beristirahat dan melapor ke guru jika perlu",
+          "Menahan rasa sakit tersebut hingga waktu habis",
+          "Melompat-lompat di tempat"
+        ],
+        answer: 1,
+        explanation: "Nyeri tajam bukan tanda latihan yang baik; kurangi atau hentikan gerakan serta perhatikan batas aman tubuh."
+      },
+      {
+        q: "Dalam gerakan squat hold (jongkok bertahan), posisi lutut yang aman adalah...",
+        options: [
+          "Lutut berbenturan masuk ke dalam",
+          "Lutut sejajar dengan arah ujung jari kaki dan tidak dipaksa melewati batas aman",
+          "Lutut lurus kaku seperti berdiri biasa",
+          "Lutut ditarik ke samping secara mendadak"
+        ],
+        answer: 1,
+        explanation: "Menjaga lutut sejajar arah ujung jari kaki membantu distribusi beban yang lebih stabil dan aman bagi sendi lutut."
+      },
+      {
+        q: "Manfaat gerak statis bagi remaja SMA dalam kehidupan sehari-hari antara lain...",
+        options: [
+          "Membantu kesadaran postur tubuh, keseimbangan, dan ketahanan otot untuk aktivitas harian",
+          "Menggantikan kebutuhan tidur dan makan bergizi",
+          "Membuat otot tidak pernah lelah seumur hidup",
+          "Menghilangkan kebutuhan pemanasan pada semua cabang olahraga"
+        ],
+        answer: 0,
+        explanation: "Gerak statis melatih kestabilan postur, keseimbangan, dan daya tahan otot yang mendukung aktivitas harian maupun olahraga."
+      }
+    ];
+
+    const essayQuestions = [
+      {
+        num: 1,
+        q: "Jelaskan pengertian gerak statis dan sebutkan minimal dua karakteristik utamanya!",
+        key: "Gerak statis adalah aktivitas mempertahankan sikap atau posisi tubuh pada titik tumpu tertentu tanpa berpindah tempat secara menyeluruh. Karakteristik utamanya antara lain: posisi tubuh ditahan dalam durasi tertentu, tidak berpindah tempat secara menyeluruh, serta membutuhkan kontrol postur dan pengaturan napas."
+      },
+      {
+        num: 2,
+        q: "Bandingkan gerak statis dan gerak dinamis dari segi pergerakan tubuh serta berikan masing-masing satu contoh!",
+        key: "Gerak statis mempertahankan posisi/sikap tubuh pada posisi relatif tetap (contoh: wall sit atau berdiri satu kaki), sedangkan gerak dinamis melibatkan perpindahan dan perubahan posisi tubuh secara berkelanjutan (contoh: berlari atau melompat)."
+      },
+      {
+        num: 3,
+        q: "Mengapa kita perlu membedakan gerak statis, keseimbangan statis, dan peregangan statis?",
+        key: "Agar tidak terjadi salah konsep: gerak statis adalah istilah umum menahan posisi tubuh tanpa perpindahan menyeluruh; keseimbangan statis berfokus menjaga pusat gravitasi tetap stabil; sedangkan peregangan statis menahan uluran otot pada batas nyaman untuk melatih kelenturan."
+      },
+      {
+        num: 4,
+        q: "Uraikan langkah pelaksanaan gerakan berdiri satu kaki yang benar dan satu alternatif inklusifnya!",
+        key: "Posisi awal berdiri tegak kaki selebar pinggul, pandangan ke titik fokus depan. Tahapan: pindahkan berat badan ke satu kaki tumpu lalu angkat kaki lain perlahan dengan lutut sedikit lentur, pertahankan posisi dengan napas teratur lalu turunkan perlahan. Alternatif inklusif: menyentuhkan ujung jari kaki ke lantai sebagai penyeimbang ringan atau berpegangan ringan pada dinding/kursi kokoh."
+      },
+      {
+        num: 5,
+        q: "Mengapa menghormati batas kemampuan tubuh dan melakukan pemanasan sangat penting saat praktik gerak statis?",
+        key: "Pemanasan membantu mempersiapkan tubuh sebelum aktivitas, sedangkan mengenali batas kemampuan tubuh mencegah cedera akibat paksaan atau nyeri tajam. Setiap siswa memiliki tingkat kebugaran dan kelenturan yang berbeda sehingga latihan perlu dilakukan secara bertahap dan aman."
+      }
+    ];
+
+    function renderEvaluations() {
+      const mcContainer = document.getElementById("mc-questions-container");
+      const essayContainer = document.getElementById("essay-questions-container");
+
+      mcContainer.innerHTML = mcQuestions.map((item, idx) => `
+        <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-3" id="mc-card-${idx}">
+          <p class="font-bold text-sm sm:text-base text-slate-900">${idx + 1}. ${item.q}</p>
+          <div class="space-y-2">
+            ${item.options.map((opt, optIdx) => `
+              <label class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer text-xs sm:text-sm text-slate-700">
+                <input type="radio" name="mc-${idx}" value="${optIdx}" class="mt-1 accent-emerald-600" />
+                <span><strong>${String.fromCharCode(65 + optIdx)}.</strong> ${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div id="mc-feedback-${idx}" class="hidden p-3 rounded-xl text-xs sm:text-sm"></div>
+        </div>
+      `).join("");
+
+      essayContainer.innerHTML = essayQuestions.map(item => `
+        <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <label for="essay-input-${item.num}" class="block font-bold text-sm sm:text-base text-slate-900">
+            ${item.num}. ${item.q}
+          </label>
+          <textarea id="essay-input-${item.num}" rows="2.5" placeholder="Tuliskan jawaban uraianmu di sini..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          <div class="no-print">
+            <button type="button" onclick="toggleEssayKey(${item.num})" class="text-xs font-bold text-blue-700 hover:text-blue-800 underline cursor-pointer">
+              Lihat Kunci Jawaban &amp; Pembahasan
+            </button>
+          </div>
+          <div id="essay-key-${item.num}" class="hidden p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-slate-800">
+            <strong class="text-blue-900">Kunci &amp; Pembahasan:</strong> ${item.key}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function gradeMultipleChoice() {
+      let score = 0;
+      mcQuestions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="mc-${idx}"]:checked`);
+        const fb = document.getElementById(`mc-feedback-${idx}`);
+        fb.classList.remove("hidden", "bg-emerald-50", "border", "border-emerald-200", "text-emerald-900", "bg-rose-50", "border-rose-200", "text-rose-900");
+
+        if (selected && Number(selected.value) === item.answer) {
+          score += 1;
+          fb.classList.add("bg-emerald-50", "border", "border-emerald-200", "text-emerald-900");
+          fb.innerHTML = `<strong>Benar!</strong> ${item.explanation}`;
+        } else {
+          const correctLetter = String.fromCharCode(65 + item.answer);
+          fb.classList.add("bg-rose-50", "border", "border-rose-200", "text-rose-900");
+          fb.innerHTML = `<strong>Kurang tepat.</strong> Jawaban yang benar adalah <strong>${correctLetter}</strong>. ${item.explanation}`;
+        }
+      });
+
+      document.getElementById("pg-score-value").textContent = `${score} / 10`;
+      showToast(`Nilai Pilihan Ganda Anda: ${score} dari 10.`);
+    }
+
+    function resetMultipleChoice() {
+      mcQuestions.forEach((_, idx) => {
+        document.querySelectorAll(`input[name="mc-${idx}"]`).forEach(r => { r.checked = false; });
+        const fb = document.getElementById(`mc-feedback-${idx}`);
+        fb.classList.add("hidden");
+        fb.innerHTML = "";
+      });
+      document.getElementById("pg-score-value").textContent = "— / 10";
+      showToast("Jawaban pilihan ganda telah direset.");
+    }
+
+    function toggleEssayKey(num) {
+      const el = document.getElementById(`essay-key-${num}`);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    let allEssaysOpen = false;
+    function toggleAllEssays() {
+      allEssaysOpen = !allEssaysOpen;
+      essayQuestions.forEach(item => {
+        const el = document.getElementById(`essay-key-${item.num}`);
+        if (el) {
+          el.classList.toggle("hidden", !allEssaysOpen);
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. NAVIGASI TAB & TOAST NOTIFIKASI
+    // -----------------------------------------------------------------------
+    const tabKeys = ["pendahuluan", "materi", "praktik", "lkpd", "evaluasi", "rubrik"];
+
+    function switchTab(targetKey) {
+      tabKeys.forEach(key => {
+        const tabBtn = document.getElementById(`tab-${key}`);
+        const panel = document.getElementById(`panel-${key}`);
+        const isSelected = key === targetKey;
+
+        if (tabBtn) tabBtn.setAttribute("aria-selected", String(isSelected));
+        if (panel) panel.classList.toggle("hidden", !isSelected);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const toast = document.createElement("div");
+      toast.className = "bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 pointer-events-auto transition-opacity duration-300";
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Inisialisasi awal aplikasi
+    document.addEventListener("DOMContentLoaded", () => {
+      renderMovements("all");
+      renderEvaluations();
+      updateTimerUI();
+    });
+  </script>
+</body>
+</html>
